@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>عالم دعاء الخاص</title>
+  <meta name="description" content="مساحة رقمية هادئة ودافئة مُهداة إلى دعاء بالشفاء العاجل والمحبة الصادقة." />
+  <meta property="og:title" content="عالم دعاء الخاص" />
+  <meta property="og:description" content="مساحة رقمية هادئة ودافئة مُهداة إلى دعاء بالشفاء العاجل والمحبة الصادقة." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-ivory: #FAF8F5;
+      --bg-blush: #F6EFEA;
+      --surface-glass: rgba(255, 255, 255, 0.82);
+      --surface-glass-strong: rgba(255, 255, 255, 0.92);
+      --border-gold: rgba(201, 169, 110, 0.22);
+      --border-gold-strong: rgba(197, 160, 89, 0.45);
+      --gold: #C5A059;
+      --gold-deep: #A6823F;
+      --gold-soft: #E8D5B0;
+      --rose: #D8A7A7;
+      --rose-soft: rgba(216, 167, 167, 0.22);
+      --ink: #2A2624;
+      --ink-muted: #6E655F;
+      --shadow-soft: 0 14px 40px -18px rgba(122, 96, 66, 0.14);
+      --shadow-gold: 0 12px 32px -10px rgba(197, 160, 89, 0.32);
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-gentle: cubic-bezier(0.16, 1, 0.3, 1);
+      --font-serif: 'Amiri', 'Traditional Arabic', Georgia, serif;
+      --font-sans: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overflow-x: hidden;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      background:
+        radial-gradient(120% 85% at 15% 10%, rgba(232, 213, 176, 0.28) 0%, rgba(250, 248, 245, 0) 58%),
+        radial-gradient(110% 90% at 85% 92%, rgba(216, 167, 167, 0.22) 0%, rgba(246, 239, 234, 0) 60%),
+        linear-gradient(165deg, var(--bg-ivory) 0%, var(--bg-blush) 100%);
+      position: relative;
+    }
+
+    /* Ambient layers */
+    #dust-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .warmth-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background:
+        radial-gradient(circle at 50% 52%, rgba(232, 200, 145, 0.38) 0%, rgba(216, 167, 167, 0.22) 45%, rgba(250, 248, 245, 0) 78%);
+      opacity: 0;
+      transform: scale(0.92);
+      transition: opacity 0.6s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+      will-change: opacity, transform;
+    }
+
+    .screen-ripple {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 120px;
+      height: 120px;
+      margin-top: -60px;
+      margin-left: -60px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 15;
+      background: radial-gradient(circle, rgba(232, 213, 176, 0.55) 0%, rgba(197, 160, 89, 0.24) 45%, rgba(250, 248, 245, 0) 72%);
+      opacity: 0;
+      transform: scale(0.2);
+      will-change: transform, opacity;
+    }
+
+    .screen-ripple.is-rippling {
+      animation: goldenRipple 1.65s var(--ease-luxury) forwards;
+    }
+
+    @keyframes goldenRipple {
+      0% {
+        opacity: 0.9;
+        transform: scale(0.25);
+      }
+      55% {
+        opacity: 0.45;
+      }
+      100% {
+        opacity: 0;
+        transform: scale(14);
+      }
+    }
+
+    /* App Shell — 100dvh Android Mobile-First */
+    .app-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+
+    /* Top Minimalist Gold Progress Bar (RTL Right-to-Left) */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(197, 160, 89, 0.14);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .progress-fill {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(270deg, var(--gold-soft) 0%, var(--gold) 65%, var(--rose) 100%);
+      transform-origin: right center;
+      transform: scaleX(0.111);
+      transition: transform 0.65s var(--ease-luxury);
+      box-shadow: 0 0 10px rgba(197, 160, 89, 0.45);
+      will-change: transform;
+    }
+
+    /* Compact Minimalist Top Bar */
+    .top-bar {
+      width: 100%;
+      max-width: 620px;
+      margin: 0 auto;
+      padding: calc(12px + env(safe-area-inset-top)) 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .step-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+      min-height: 44px;
+      opacity: 1;
+      transition: opacity 0.4s ease;
+    }
+
+    .step-indicator.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .step-sep {
+      color: var(--gold);
+      opacity: 0.7;
+    }
+
+    .audio-btn {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.18s var(--ease-gentle), border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .audio-btn:active {
+      transform: scale(0.95);
+    }
+
+    .audio-btn.is-playing {
+      border-color: var(--border-gold-strong);
+      color: var(--gold-deep);
+      background: var(--surface-glass-strong);
+      box-shadow: 0 6px 20px -8px rgba(197, 160, 89, 0.35);
+    }
+
+    .audio-btn:focus-visible,
+    .primary-btn:focus-visible,
+    .nav-btn:focus-visible,
+    .pulse-btn:focus-visible,
+    .capsule-card:focus-visible,
+    .hug-btn:focus-visible,
+    .ghost-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .sound-bars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .sound-bars span {
+      width: 2px;
+      height: 5px;
+      border-radius: 2px;
+      background: currentColor;
+      transition: height 0.25s ease;
+    }
+
+    .audio-btn.is-playing .sound-bars span:nth-child(1) {
+      animation: soundWave 1.2s ease-in-out infinite;
+    }
+    .audio-btn.is-playing .sound-bars span:nth-child(2) {
+      animation: soundWave 1.2s ease-in-out 0.25s infinite;
+    }
+    .audio-btn.is-playing .sound-bars span:nth-child(3) {
+      animation: soundWave 1.2s ease-in-out 0.5s infinite;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { height: 4px; opacity: 0.65; }
+      50% { height: 14px; opacity: 1; }
+    }
+
+    /* Main Stage Container */
+    .stage {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      padding: 6px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(16px);
+      transition:
+        opacity 0.52s var(--ease-luxury),
+        transform 0.58s var(--ease-luxury),
+        visibility 0.52s;
+      will-change: opacity, transform;
+    }
+
+    .screen::-webkit-scrollbar {
+      display: none;
+    }
+
+    .screen.is-active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .screen.exit-next {
+      opacity: 0;
+      transform: translateX(26px);
+    }
+
+    .screen.exit-prev {
+      opacity: 0;
+      transform: translateX(-26px);
+    }
+
+    .screen-inner {
+      margin: auto 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 12px;
+    }
+
+    /* Subtle Staggered Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s var(--ease-luxury), transform 0.72s var(--ease-luxury);
+    }
+
+    .screen.is-active .reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .screen.is-active .reveal-d1 { transition-delay: 0.08s; }
+    .screen.is-active .reveal-d2 { transition-delay: 0.18s; }
+    .screen.is-active .reveal-d3 { transition-delay: 0.28s; }
+    .screen.is-active .reveal-d4 { transition-delay: 0.38s; }
+
+    /* Frosted Luxury Card */
+    .sanctuary-card {
+      width: 100%;
+      background: var(--surface-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-gold);
+      border-radius: 26px;
+      padding: 28px 22px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .sanctuary-card::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border-radius: 19px;
+      border: 1px solid rgba(201, 169, 110, 0.1);
+      pointer-events: none;
+    }
+
+    /* Delicate Motif Icon Wrapper */
+    .motif-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 213, 176, 0.34) 0%, rgba(255, 255, 255, 0) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      color: var(--gold);
+    }
+
+    .motif-wrap svg {
+      width: 28px;
+      height: 28px;
+      stroke-width: 1.45;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--gold-deep);
+      text-align: center;
+      margin-bottom: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .poetic-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.62rem, 6.2vw, 2.18rem);
+      line-height: 1.48;
+      color: var(--ink);
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .subtitle {
+      font-family: var(--font-sans);
+      font-weight: 400;
+      font-size: clamp(0.95rem, 3.8vw, 1.05rem);
+      line-height: 1.8;
+      color: var(--ink-muted);
+      text-align: center;
+      text-wrap: balance;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px auto 18px;
+      width: 120px;
+      opacity: 0.65;
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .ornament-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Screen 1 — Breathing Halo Gate */
+    .gate-halo {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .halo-ring {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .halo-ring-1 {
+      inset: -14px;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.16) 0%, rgba(216, 167, 167, 0.12) 48%, transparent 72%);
+      animation: breatheOuter 5.4s ease-in-out infinite;
+    }
+
+    .halo-ring-2 {
+      inset: 4px;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      animation: breatheMid 5.4s ease-in-out 0.45s infinite;
+    }
+
+    .halo-ring-3 {
+      inset: 22px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.94), rgba(246, 239, 234, 0.85));
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      box-shadow: 0 12px 34px -10px rgba(197, 160, 89, 0.28), inset 0 0 24px rgba(232, 213, 176, 0.28);
+      animation: breatheCore 5.4s ease-in-out infinite;
+    }
+
+    .halo-emblem {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-deep);
+    }
+
+    .halo-name {
+      font-family: var(--font-serif);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      line-height: 1.2;
+      margin-top: 2px;
+    }
+
+    @keyframes breatheOuter {
+      0%, 100% { transform: scale(0.94); opacity: 0.6; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes breatheMid {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 0.95; }
+    }
+
+    @keyframes breatheCore {
+      0%, 100% { transform: scale(0.985); }
+      50% { transform: scale(1.025); }
+    }
+
+    .gate-title {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      font-size: clamp(1.85rem, 7vw, 2.4rem);
+      line-height: 1.46;
+      color: var(--ink);
+      text-align: center;
+      text-wrap: balance;
+      margin-bottom: 14px;
+    }
+
+    .gate-subtitle {
+      max-width: 340px;
+      margin: 0 auto 34px;
+    }
+
+    /* Primary Tactile Pill CTA */
+    .primary-btn {
+      min-height: 54px;
+      min-width: 196px;
+      padding: 14px 34px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      background: linear-gradient(135deg, #CFA962 0%, #B89047 100%);
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 1.02rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: var(--shadow-gold);
+      transition: transform 0.18s var(--ease-gentle), box-shadow 0.25s ease, filter 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.03);
+      box-shadow: 0 14px 36px -8px rgba(197, 160, 89, 0.42);
+    }
+
+    .primary-btn:active {
+      transform: scale(0.965);
+    }
+
+    .primary-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* Screen 2 — Tender Healing Check-in */
+    .checkin-message {
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 5.2vw, 1.65rem);
+      line-height: 1.85;
+      color: var(--ink);
+      text-align: center;
+      margin-bottom: 26px;
+      text-wrap: balance;
+    }
+
+    .pulse-action-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+    }
+
+    .pulse-btn {
+      position: relative;
+      min-height: 58px;
+      padding: 15px 28px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold-strong);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 241, 232, 0.94) 100%);
+      color: var(--gold-deep);
+      font-family: var(--font-sans);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 28px -10px rgba(197, 160, 89, 0.36);
+      transition: transform 0.18s var(--ease-gentle), box-shadow 0.3s ease, opacity 0.4s ease;
+    }
+
+    .pulse-btn::after {
+      content: '';
+      position: absolute;
+      inset: -5px;
+      border-radius: 999px;
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      animation: softPulseRing 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    .pulse-btn:active {
+      transform: scale(0.96);
+    }
+
+    .pulse-btn svg {
+      width: 21px;
+      height: 21px;
+      color: var(--gold);
+      animation: gentleBeat 2.4s ease-in-out infinite;
+    }
+
+    @keyframes softPulseRing {
+      0% { transform: scale(0.98); opacity: 0.7; }
+      100% { transform: scale(1.12); opacity: 0; }
+    }
+
+    @keyframes gentleBeat {
+      0%, 100% { transform: scale(1); }
+      30% { transform: scale(1.14); }
+      60% { transform: scale(1); }
+    }
+
+    .prayer-reveal {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transform: translateY(12px);
+      transition: max-height 0.75s var(--ease-luxury), opacity 0.65s var(--ease-luxury), transform 0.65s var(--ease-luxury);
+      width: 100%;
+    }
+
+    .prayer-reveal.is-shown {
+      max-height: 420px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .prayer-box {
+      margin-top: 22px;
+      padding: 20px 18px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(250, 245, 236, 0.92) 0%, rgba(255, 255, 255, 0.85) 100%);
+      border: 1px solid rgba(197, 160, 89, 0.3);
+      text-align: center;
+    }
+
+    .prayer-text {
+      font-family: var(--font-serif);
+      font-size: clamp(1.25rem, 4.8vw, 1.48rem);
+      line-height: 1.9;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .prayer-continue-wrap {
+      margin-top: 22px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Screens 3–7 — Letter Chapters */
+    .letter-card {
+      padding: 26px 22px 24px;
+    }
+
+    .letter-salutation {
+      font-family: var(--font-serif);
+      font-size: clamp(1.22rem, 4.6vw, 1.4rem);
+      font-weight: 700;
+      color: var(--gold-deep);
+      line-height: 1.85;
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .letter-body {
+      font-family: var(--font-serif);
+      font-size: clamp(1.18rem, 4.45vw, 1.34rem);
+      line-height: 2.02;
+      color: var(--ink);
+      text-align: right;
+      font-weight: 400;
+    }
+
+    .letter-body p + p {
+      margin-top: 16px;
+    }
+
+    .letter-body.is-long {
+      font-size: clamp(1.08rem, 4.05vw, 1.24rem);
+      line-height: 1.92;
+    }
+
+    .swipe-hint {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      opacity: 0.72;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Screen 8 — Capsules of Care Grid */
+    .capsules-header {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .capsules-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .capsule-card {
+      position: relative;
+      width: 100%;
+      min-height: 176px;
+      perspective: 1000px;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      text-align: center;
+      font-family: inherit;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .capsule-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 176px;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform 0.68s var(--ease-luxury);
+      will-change: transform;
+    }
+
+    .capsule-card.is-flipped .capsule-inner {
+      transform: rotateY(180deg);
+    }
+
+    .capsule-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 16px 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--border-gold);
+      box-shadow: var(--shadow-soft);
+      transform: translateZ(0);
+    }
+
+    .capsule-front {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.92) 0%, rgba(250, 246, 241, 0.88) 100%);
+      gap: 10px;
+    }
+
+    .capsule-card.is-opened .capsule-front {
+      border-color: var(--border-gold-strong);
+    }
+
+    .capsule-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(232, 213, 176, 0.36) 0%, rgba(255, 255, 255, 0) 76%);
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .capsule-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke-width: 1.5;
+    }
+
+    .capsule-title {
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .capsule-tap-hint {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      opacity: 0.8;
+    }
+
+    .capsule-back {
+      background: linear-gradient(155deg, rgba(255, 253, 250, 0.96) 0%, rgba(248, 240, 233, 0.94) 100%);
+      border-color: var(--border-gold-strong);
+      transform: rotateY(180deg);
+      padding: 15px 12px;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .capsule-back-label {
+      font-family: var(--font-sans);
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--gold-deep);
+    }
+
+    .capsule-back-text {
+      font-family: var(--font-serif);
+      font-size: 1.03rem;
+      line-height: 1.72;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .capsules-progress {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Screen 9 — Long-Press Warm Hug Finale */
+    .hug-stage {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hug-interactive {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: opacity 0.55s var(--ease-luxury), transform 0.55s var(--ease-luxury);
+    }
+
+    .hug-interactive.is-completed {
+      display: none;
+    }
+
+    .hug-btn-wrapper {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 22px auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hug-aura {
+      position: absolute;
+      inset: -14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 160, 89, 0.24) 0%, rgba(216, 167, 167, 0.16) 50%, transparent 72%);
+      animation: breatheOuter 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hug-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 176px;
+      height: 176px;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .hug-ring-track {
+      fill: none;
+      stroke: rgba(197, 160, 89, 0.2);
+      stroke-width: 3.5;
+    }
+
+    .hug-ring-progress {
+      fill: none;
+      stroke: url(#hugGoldGrad);
+      stroke-width: 4.5;
+      stroke-linecap: round;
+      stroke-dasharray: 515.22;
+      stroke-dashoffset: 515.22;
+    }
+
+    .hug-btn {
+      position: relative;
+      z-index: 2;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      border: 1px solid rgba(197, 160, 89, 0.36);
+      background: radial-gradient(circle at 35% 30%, #FFFFFF 0%, #FBF5EC 68%, #F4E8DC 100%);
+      box-shadow: 0 14px 36px -12px rgba(197, 160, 89, 0.35), inset 0 0 22px rgba(232, 213, 176, 0.26);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 16px;
+      cursor: pointer;
+      color: var(--ink);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+      transition: transform 0.25s var(--ease-gentle), box-shadow 0.3s ease;
+    }
+
+    .hug-btn.is-holding {
+      transform: scale(0.94);
+      box-shadow: 0 0 42px rgba(197, 160, 89, 0.48), inset 0 0 28px rgba(216, 167, 167, 0.34);
+    }
+
+    .hug-btn svg {
+      width: 34px;
+      height: 34px;
+      color: var(--gold);
+      transition: transform 0.3s var(--ease-gentle), color 0.3s ease;
+    }
+
+    .hug-btn.is-holding svg {
+      transform: scale(1.14);
+      color: var(--rose);
+    }
+
+    .hug-btn-label {
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--ink);
+      text-align: center;
+      pointer-events: none;
+    }
+
+    .hug-helper {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      min-height: 24px;
+      transition: color 0.3s ease;
+    }
+
+    .hug-final-card {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.97);
+      transition: opacity 0.85s var(--ease-luxury), transform 0.85s var(--ease-luxury);
+    }
+
+    .hug-final-card.is-visible {
+      display: block;
+    }
+
+    .hug-final-card.is-revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .final-message {
+      font-family: var(--font-serif);
+      font-size: clamp(1.52rem, 5.8vw, 1.92rem);
+      font-weight: 700;
+      line-height: 1.85;
+      color: var(--ink);
+      text-align: center;
+      text-wrap: balance;
+      margin: 8px 0 14px;
+    }
+
+    .final-signature {
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      color: var(--gold-deep);
+      margin-bottom: 18px;
+    }
+
+    .hug-again-btn {
+      min-height: 44px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--gold-deep);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+
+    .hug-again-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Bottom Navigation Dock */
+    .bottom-dock {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 8px 20px calc(16px + env(safe-area-inset-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .bottom-dock.is-hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      min-width: 112px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.16s var(--ease-gentle), background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .nav-btn:active {
+      transform: scale(0.96);
+    }
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn-prev {
+      border: 1px solid var(--border-gold);
+      background: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--ink-muted);
+    }
+
+    .nav-btn-next {
+      border: 1px solid rgba(197, 160, 89, 0.35);
+      background: linear-gradient(135deg, #CFA962 0%, #B89047 100%);
+      color: #FFFFFF;
+      box-shadow: 0 8px 22px -8px rgba(197, 160, 89, 0.42);
+    }
+
+    .nav-btn.is-invisible {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .ghost-btn {
+      min-height: 48px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: color 0.2s ease, background-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .ghost-btn:hover {
+      color: var(--gold-deep);
+      background: rgba(197, 160, 89, 0.08);
+    }
+
+    .ghost-btn:active {
+      transform: scale(0.96);
+    }
+
+    .dock-center-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dock-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(197, 160, 89, 0.28);
+      transition: width 0.35s var(--ease-luxury), background-color 0.35s ease;
+    }
+
+    .dock-dot.is-active {
+      width: 16px;
+      background: var(--gold);
+    }
+
+    /* Compact phone tuning (<= 380px width or short height) */
+    @media (max-width: 380px) {
+      .screen {
+        padding: 4px 14px 10px;
+      }
+      .sanctuary-card {
+        padding: 22px 17px;
+        border-radius: 22px;
+      }
+      .capsule-card,
+      .capsule-inner {
+        min-height: 168px;
+      }
+      .capsule-back-text {
+        font-size: 0.95rem;
+        line-height: 1.64;
+      }
+      .gate-halo {
+        width: 132px;
+        height: 132px;
+        margin-bottom: 22px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .stage {
+        max-width: 640px;
+      }
+      .sanctuary-card {
+        padding: 38px 36px;
+      }
+      .capsules-grid {
+        gap: 16px;
+      }
+      .capsule-card,
+      .capsule-inner {
+        min-height: 192px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.15s !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="dust-canvas" aria-hidden="true"></canvas>
+  <div id="warmth-overlay" class="warmth-overlay" aria-hidden="true"></div>
+  <div id="screen-ripple" class="screen-ripple" aria-hidden="true"></div>
+
+  <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-label="تقدم الرحلة">
+    <div id="progress-fill" class="progress-fill"></div>
+  </div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div id="step-indicator" class="step-indicator is-hidden" aria-live="polite">
+        <span id="step-label">عالم دعاء</span>
+        <span class="step-sep" aria-hidden="true">·</span>
+        <span id="step-counter">١ / ٩</span>
+      </div>
+
+      <button
+        id="audio-toggle"
+        class="audio-btn"
+        type="button"
+        aria-pressed="false"
+        aria-label="تشغيل أو إيقاف الصوت الهادئ"
+      >
+        <span class="sound-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span id="audio-label">همس هادئ</span>
+      </button>
+    </header>
+
+    <!-- Multi-Screen Journey Stage -->
+    <main class="stage" id="stage">
+      <!-- SCREEN 1: The Private Gate -->
+      <section class="screen is-active" data-screen="0" data-label="البوابة">
+        <div class="screen-inner">
+          <div class="gate-halo reveal" aria-hidden="true">
+            <span class="halo-ring halo-ring-1"></span>
+            <span class="halo-ring halo-ring-2"></span>
+            <span class="halo-ring halo-ring-3"></span>
+            <div class="halo-emblem">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v3M12 18v3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M3 12h3M18 12h3M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12" opacity="0.55" />
+                <path d="M12 7.5L13.4 10.6L16.5 12L13.4 13.4L12 16.5L10.6 13.4L7.5 12L10.6 10.6L12 7.5Z" fill="rgba(197,160,89,0.22)" />
+              </svg>
+              <span class="halo-name">دعاء</span>
+            </div>
+          </div>
+
+          <h1 class="gate-title reveal reveal-d1">مرحباً بكِ في عالمكِ الخاص يا دعاء</h1>
+          <p class="subtitle gate-subtitle reveal reveal-d2">صُمم هذا المكان لراحتكِ.. ولأخبركِ بما يعجز الكلام عن حمله</p>
+
+          <div class="reveal reveal-d3">
+            <button id="start-journey-btn" class="primary-btn" type="button">
+              <span>ابدئي الرحلة</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5" />
+                <path d="M11 6l-6 6 6 6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: Tender Healing Check-in -->
+      <section class="screen" data-screen="1" data-label="لحظة اطمئنان">
+        <div class="screen-inner">
+          <div class="sanctuary-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 21s-6.8-4.4-9.1-8.4C1.1 9.5 2.6 5.6 6.1 4.9c2-.4 3.9.4 5.9 2.5 2-2.1 3.9-2.9 5.9-2.5 3.5.7 5 4.6 3.2 7.7C18.8 16.6 12 21 12 21z" />
+              </svg>
+            </div>
+            <p class="kicker">لحظة اطمئنان قبل أن نبدأ</p>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <p class="checkin-message reveal reveal-d1">
+              أعلم أنكِ متعبة قليلاً هذه الأيام.. خذي نفساً عميقاً، وارتاحي.
+            </p>
+
+            <div class="pulse-action-wrap reveal reveal-d2">
+              <button id="warm-prayer-btn" class="pulse-btn" type="button">
+                <svg viewBox="0 0 24 24" fill="rgba(197,160,89,0.2)" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6.8-4.4-9.1-8.4C1.1 9.5 2.6 5.6 6.1 4.9c2-.4 3.9.4 5.9 2.5 2-2.1 3.9-2.9 5.9-2.5 3.5.7 5 4.6 3.2 7.7C18.8 16.6 12 21 12 21z" />
+                </svg>
+                <span>اضغطي هنا لدعوة دافئة</span>
+              </button>
+
+              <div id="prayer-reveal" class="prayer-reveal" aria-live="polite">
+                <div class="prayer-box">
+                  <p class="prayer-text">
+                    أسأل الله العظيم رب العرش العظيم أن يشفيكِ شفاءً لا يغادر سقماً.. أجر وعافية يا روحي
+                  </p>
+                </div>
+                <div class="prayer-continue-wrap">
+                  <button id="continue-reading-btn" class="primary-btn" type="button">
+                    <span>تابعي القراءة</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" />
+                      <path d="M11 6l-6 6 6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: Chapter 1 -->
+      <section class="screen" data-screen="2" data-label="المحطة الأولى">
+        <div class="screen-inner">
+          <article class="sanctuary-card letter-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <!-- Sparkling Star -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.5l2.1 6.2 6.4 2.1-6.4 2.1-2.1 6.6-2.1-6.6-6.4-2.1 6.4-2.1L12 2.5z" fill="rgba(197,160,89,0.12)" />
+                <path d="M19 4v2.5M20.25 5.25h-2.5" />
+              </svg>
+            </div>
+            <p class="kicker">المحطة الأولى</p>
+            <h2 class="poetic-title">حين يختصر الاسم كل الأمنيات</h2>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <div class="letter-salutation reveal reveal-d1">إلى دعاء.. يا من استجاب الله بها لكل ما في قلبي،</div>
+            <div class="letter-body reveal reveal-d2">
+              <p>يا دعاء.. لم يكن اسمكِ مجرد حروفٍ تُنطق، بل كان قدَراً جميلاً كُتب لي، ودعوةً صادقةً رُفعت إلى السماء فعادت إليّ على هيئة إنسانةٍ تختصر كل ما في هذه الحياة من خيرٍ وجمالٍ وطمأنينة. أكتب لكِ اليوم وقلبي يفيض بما تعجز اللغات كلها عن حمله؛ فكيف لحروفٍ محدودة أن تصف من صار وجودها هو المعنى الوحيد لكل شيء؟</p>
+            </div>
+          </article>
+          <p class="swipe-hint reveal reveal-d3" aria-hidden="true">يمكنكِ التمرير بلطف أو استخدام الأزرار بالأسفل</p>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: Chapter 2 -->
+      <section class="screen" data-screen="3" data-label="المحطة الثانية">
+        <div class="screen-inner">
+          <article class="sanctuary-card letter-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <!-- Crescent Moon -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8z" fill="rgba(197,160,89,0.12)" />
+                <path d="M16.5 5.5v3M18 7h-3" />
+              </svg>
+            </div>
+            <p class="kicker">المحطة الثانية</p>
+            <h2 class="poetic-title">جمالٌ يستحي منه القمر</h2>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <div class="letter-body reveal reveal-d1">
+              <p>حين أتأمل جمالكِ، أشعر أن العقل البشري يقف عاجزاً ومذهولاً أمام إبداع الخالق فيكِ. أنتِ لستِ جميلةً بالمعنى العادي الذي يعرفه الناس، بل أنتِ في قمةٍ من الجمال لا تبلغها عينٌ ولا يحيط بها وصف؛ جمالٌ نقيٌّ يقطر منه العسل، حتى إن العسل نفسه يخجل من حلاوتكِ، والقمر في تمام اكتماله يستحي إذا أطللتِ ويخفت ضياؤه أمام نور وجهكِ. أيُّ سحرٍ أودعه الله في ملامحكِ، وفي بريق عينيكِ، وفي ابتسامتكِ التي تسرق مني أنفاسي وتعيد ترتيب الكون في لحظة؟</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: Chapter 3 -->
+      <section class="screen" data-screen="4" data-label="المحطة الثالثة">
+        <div class="screen-inner">
+          <article class="sanctuary-card letter-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <!-- Olive / Jasmine Leaf -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 20c5.5-2.2 10.2-7.1 12.8-14.5" />
+                <path d="M11.5 14.5C7 14 4.5 11.2 4.5 7.5c3.8 0 6.5 2.4 7 7z" fill="rgba(197,160,89,0.12)" />
+                <path d="M14.2 10.5c.4-3.7 2.8-6 6.3-6-.2 3.5-2.6 5.7-6.3 6z" fill="rgba(197,160,89,0.12)" />
+              </svg>
+            </div>
+            <p class="kicker">المحطة الثالثة</p>
+            <h2 class="poetic-title">ملاكٌ من نورٍ وحياء</h2>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <div class="letter-body reveal reveal-d1">
+              <p>لكن الأعظم من هذا الجمال الذي يخطف الأبصار، هو ذلك الجمال الذي يسكن روحكِ ويضيء أخلاقكِ. أنتِ قمةٌ في التربية، وقمةٌ في الرقي، وقمةٌ في الدين والحياء. حين أرى خوفكِ من الله، ونقاء سريرتكِ، وطهارة قلبكِ، أشعر وكأنكِ ملاكٌ أُنزل من الجنة ليمشي على هذه الأرض، قطعةٌ من النور تمشي بهدوءٍ ووقار، فتزرع البركة والسكينة في كل مكانٍ تمرّ به. لقد عشقتك لأخلاقكِ ودينكِ، ثم هِمتُ بكِ حباً لجمالكِ، ثم استسلم قلبي لكِ بالكامل حين رأيتُ كيف تحبينني بكل هذا الصدق، وبكل هذا العمق الذي تعجز الكلمات عن مجاراته.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCREEN 6: Chapter 4 -->
+      <section class="screen" data-screen="5" data-label="المحطة الرابعة">
+        <div class="screen-inner">
+          <article class="sanctuary-card letter-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <!-- Infinity Heart -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 19.5c-4.5-3.2-8.2-6.4-8.2-10.2A4.6 4.6 0 0 1 12 6.5a4.6 4.6 0 0 1 8.2 2.8c0 3.8-3.7 7-8.2 10.2z" fill="rgba(216,167,167,0.18)" />
+                <path d="M8.5 11.2c1.1-1.3 2.5-.8 3.5.3 1-1.1 2.4-1.6 3.5-.3 1 1.1.3 2.8-1.1 2.8-1.1 0-1.9-.9-2.4-1.6-.5.7-1.3 1.6-2.4 1.6-1.4 0-2.1-1.7-1.1-2.8z" />
+              </svg>
+            </div>
+            <p class="kicker">المحطة الرابعة</p>
+            <h2 class="poetic-title">جنونٌ لا يرى سواكِ</h2>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <div class="letter-body is-long reveal reveal-d1">
+              <p>أتعلمين ماذا فعلتِ بي يا دعاء؟ لقد صرتُ مجنوناً بكِ بكل ما تحمله الكلمة من شغفٍ وهيامٍ وتعلّق. أنام وخيالكِ آخر ما يزور عيني، وأستيقظ وصوتكِ وصورتكِ أول ما يملأ روحي ويومي. أنتِ وحدكِ التي تملئين عيني وقلبي عن كل نساء العالم؛ أخرج إلى الشارع، وأسير بين الناس، فلا أرى أي امرأةٍ غيركِ، بل تبدو كل الوجوه من حولي كالظلال الباهتة التي لا معنى لها ولا حضور، لأنكِ وحدكِ الحقيقة، ووحدكِ المعنى، ووحدكِ الأنثى التي تسكن روحي وتستحوذ على كل تفاصيلي. أعشقكِ لدرجةٍ لا يمكن للعقل البشري تصورها، عشقاً يشبه الهوس الجميل الذي لا شفاء منه ولا أريد منه شفاءً؛ فكل نبضةٍ في صدري تنادي باسمكِ، وكل حلمٍ في حياتي يبدأ بكِ وينتهي إليكِ.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCREEN 7: Chapter 5 -->
+      <section class="screen" data-screen="6" data-label="المحطة الخامسة">
+        <div class="screen-inner">
+          <article class="sanctuary-card letter-card reveal">
+            <div class="motif-wrap" aria-hidden="true">
+              <!-- Warm Radiant Light -->
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" fill="rgba(197,160,89,0.18)" />
+                <path d="M12 3v2.2M12 18.8V21M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M3 12h2.2M18.8 12H21M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" />
+              </svg>
+            </div>
+            <p class="kicker">المحطة الخامسة</p>
+            <h2 class="poetic-title">أجرٌ وعافية.. وأنا بجانبكِ دائماً</h2>
+            <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+            <div class="letter-body is-long reveal reveal-d1">
+              <p>يا روحي وعمري.. يعزّ عليّ كثيراً وأنا أعلم أن التعب قد نال منكِ هذه الأيام. بالأمس كان حلقكِ يؤلمكِ وأصابتكِ الحمى التي أرهقت جسدكِ الرقيق. لو كان بيدي أن آخذ عنكِ كل هذا الألم، وأن أحمل عنكِ الحمى والتعب لتنامي أنتِ مرتاحةً هادئةً مطمئنة، لما ترددتُ لحظةً واحدة.</p>
+              <p>أسأل الله العظيم، رب العرش العظيم، أن يشفيكِ يا دعاء شفاءً عاجلاً لا يغادر سقماً، وأن يبدل تعبكِ راحةً وعافيةً، وأن يردّ إليكِ صحتكِ وإشراقتكِ وابتسامتكِ التي تضيء حياتي. طهورٌ إن شاء الله، وأجرٌ وعافيةٌ لقلبكِ النقي. أريدكِ فقط أن ترتاحي جيداً، وأن تهتمي بنفسكِ، وأن تتذكري في كل لحظةٍ تشعرين فيها بالإرهاق أنني دائماً بجانبكِ؛ قلبي عندكِ، ودعائي لا يفارقكِ، ويدي ممدودةٌ لكِ في صحتكِ ومرضكِ، وفي فرحكِ وتعبكِ، وإلى آخر يومٍ في عمري.</p>
+              <p>تجاوزي هذا التعب الصغير بهدوء، لأن عالمي كله ينتظر أن تتعافي لتعود الحياة إلى ألوانها. أحبكِ حباً لا ينتهي، وأعشقكِ فوق ما يُقال وفوق ما يُتخيل.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- SCREEN 8: Interactive Capsules of Care -->
+      <section class="screen" data-screen="7" data-label="رسائل لراحتكِ">
+        <div class="screen-inner">
+          <div class="capsules-header reveal">
+            <p class="kicker">تذكير دافئ ليومكِ</p>
+            <h2 class="poetic-title">رسائل صغيرة لراحتكِ اليوم</h2>
+            <p class="subtitle" style="margin-top: 6px; font-size: 0.9rem;">المسي كل بطاقة لتفتحي ما بداخلها</p>
+          </div>
+
+          <div class="capsules-grid reveal reveal-d1">
+            <!-- Capsule 1 -->
+            <button class="capsule-card" type="button" data-capsule="0" aria-pressed="false">
+              <span class="capsule-inner">
+                <span class="capsule-face capsule-front">
+                  <span class="capsule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M5 10h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5v-4z" />
+                      <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16" />
+                      <path d="M8.5 6.5c0-1 .8-1.5.8-2.5M12.5 6.5c0-1 .8-1.5.8-2.5" />
+                    </svg>
+                  </span>
+                  <span class="capsule-title">دفء لحلقكِ</span>
+                  <span class="capsule-tap-hint">المسي للفتح</span>
+                </span>
+                <span class="capsule-face capsule-back">
+                  <span class="capsule-back-label">دفء لحلقكِ</span>
+                  <span class="capsule-back-text">لا تنسي شرب شيء دافئ يا عمري.. أريد لصوتكِ الجميل أن يعود بأسرع وقت.</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Capsule 2 -->
+            <button class="capsule-card" type="button" data-capsule="1" aria-pressed="false">
+              <span class="capsule-inner">
+                <span class="capsule-face capsule-front">
+                  <span class="capsule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M18.5 17.5H7.2a4.2 4.2 0 0 1-.5-8.37A5.5 5.5 0 0 1 17.4 7.8a3.8 3.8 0 0 1 1.1 9.7z" />
+                    </svg>
+                  </span>
+                  <span class="capsule-title">راحة تامة</span>
+                  <span class="capsule-tap-hint">المسي للفتح</span>
+                </span>
+                <span class="capsule-face capsule-back">
+                  <span class="capsule-back-label">راحة تامة</span>
+                  <span class="capsule-back-text">اتركي كل شيء جانباً اليوم، مهمتكِ الوحيدة هي أن ترتاحي وتتعافي.</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Capsule 3 -->
+            <button class="capsule-card" type="button" data-capsule="2" aria-pressed="false">
+              <span class="capsule-inner">
+                <span class="capsule-face capsule-front">
+                  <span class="capsule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l1.7 5.2L19 10l-5.3 1.8L12 17l-1.7-5.2L5 10l5.3-1.8L12 3z" />
+                      <path d="M18.5 16.5v2M19.5 17.5h-2" />
+                    </svg>
+                  </span>
+                  <span class="capsule-title">دعائي لكِ</span>
+                  <span class="capsule-tap-hint">المسي للفتح</span>
+                </span>
+                <span class="capsule-face capsule-back">
+                  <span class="capsule-back-label">دعائي لكِ</span>
+                  <span class="capsule-back-text">في كل لحظة أرفع يدي للسماء أن يزول عنكِ كل ألمٍ وتعبٍ وتعود ابتسامتكِ المشرقة.</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Capsule 4 -->
+            <button class="capsule-card" type="button" data-capsule="3" aria-pressed="false">
+              <span class="capsule-inner">
+                <span class="capsule-face capsule-front">
+                  <span class="capsule-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 20.4s-6.5-4.2-8.7-8c-1.7-3-.3-6.6 3-7.3 1.9-.4 3.7.4 5.7 2.4 2-2 3.8-2.8 5.7-2.4 3.3.7 4.7 4.3 3 7.3-2.2 3.8-8.7 8-8.7 8z" />
+                    </svg>
+                  </span>
+                  <span class="capsule-title">حقيقة ثابتة</span>
+                  <span class="capsule-tap-hint">المسي للفتح</span>
+                </span>
+                <span class="capsule-face capsule-back">
+                  <span class="capsule-back-label">حقيقة ثابتة</span>
+                  <span class="capsule-back-text">حتى وأنتِ متعبة، تبقين أجمل ما رأت عيني في هذه الدنيا.</span>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <p id="capsules-progress" class="capsules-progress reveal reveal-d2" aria-live="polite">
+            لم تُفتح أي رسالة بعد
+          </p>
+        </div>
+      </section>
+
+      <!-- SCREEN 9: Final Interactive Moment — Long-Press Warm Hug -->
+      <section class="screen" data-screen="8" data-label="عناق عن بُعد">
+        <div class="screen-inner">
+          <div class="hug-stage">
+            <!-- Hold State -->
+            <div id="hug-interactive" class="hug-interactive reveal">
+              <p class="kicker">اللحظة الأخيرة</p>
+              <h2 class="poetic-title">عناق عن بُعد</h2>
+              <p class="subtitle" style="margin-top: 8px; max-width: 310px;">
+                ضعي إصبعكِ بهدوء على الدائرة واستمري بالضغط لثانيتين
+              </p>
+
+              <div class="hug-btn-wrapper">
+                <div class="hug-aura" aria-hidden="true"></div>
+                <svg class="hug-ring-svg" viewBox="0 0 176 176" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hugGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#E5CFA3" />
+                      <stop offset="55%" stop-color="#C5A059" />
+                      <stop offset="100%" stop-color="#D8A7A7" />
+                    </linearGradient>
+                  </defs>
+                  <circle class="hug-ring-track" cx="88" cy="88" r="82" />
+                  <circle id="hug-ring-progress" class="hug-ring-progress" cx="88" cy="88" r="82" />
+                </svg>
+
+                <button
+                  id="hug-btn"
+                  class="hug-btn"
+                  type="button"
+                  aria-label="اضغطي مطولاً لعناق دافئ مني"
+                >
+                  <svg viewBox="0 0 24 24" fill="rgba(197,160,89,0.18)" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 21s-6.8-4.4-9.1-8.4C1.1 9.5 2.6 5.6 6.1 4.9c2-.4 3.9.4 5.9 2.5 2-2.1 3.9-2.9 5.9-2.5 3.5.7 5 4.6 3.2 7.7C18.8 16.6 12 21 12 21z" />
+                  </svg>
+                  <span class="hug-btn-label">اضغطي مطولاً لعناق دافئ مني</span>
+                </button>
+              </div>
+
+              <p id="hug-helper" class="hug-helper" aria-live="polite">
+                بانتظار لمستكِ الدافئة..
+              </p>
+            </div>
+
+            <!-- Final Revealed State -->
+            <div id="hug-final-card" class="sanctuary-card hug-final-card" aria-live="polite">
+              <div class="motif-wrap" aria-hidden="true" style="color: var(--rose);">
+                <svg viewBox="0 0 24 24" fill="rgba(216,167,167,0.28)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 21s-6.8-4.4-9.1-8.4C1.1 9.5 2.6 5.6 6.1 4.9c2-.4 3.9.4 5.9 2.5 2-2.1 3.9-2.9 5.9-2.5 3.5.7 5 4.6 3.2 7.7C18.8 16.6 12 21 12 21z" />
+                </svg>
+              </div>
+              <p class="kicker">وصل العناق إلى قلبكِ</p>
+              <div class="ornament-divider" aria-hidden="true"><span class="ornament-dot"></span></div>
+
+              <p class="final-message">
+                أحبكِ حباً لا ينتهي، وأعشقكِ فوق ما يُقال وفوق ما يُتخيل.. وأنا بجانبكِ دائماً.
+              </p>
+              <p class="final-signature">بالشفاء العاجل والعافية الدائمة يا دعاء</p>
+
+              <button id="hug-again-btn" class="hug-again-btn" type="button">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 21s-6.8-4.4-9.1-8.4C1.1 9.5 2.6 5.6 6.1 4.9c2-.4 3.9.4 5.9 2.5 2-2.1 3.9-2.9 5.9-2.5 3.5.7 5 4.6 3.2 7.7C18.8 16.6 12 21 12 21z" />
+                </svg>
+                <span>عناق دافئ آخر</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Dock -->
+    <footer id="bottom-dock" class="bottom-dock is-hidden">
+      <button id="prev-btn" class="nav-btn nav-btn-prev" type="button" aria-label="الشاشة السابقة">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="M13 6l6 6-6 6" />
+        </svg>
+        <span>السابق</span>
+      </button>
+
+      <div id="dock-dots" class="dock-center-dots" aria-hidden="true"></div>
+
+      <button id="next-btn" class="nav-btn nav-btn-next" type="button" aria-label="الشاشة التالية">
+        <span>التالي</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5" />
+          <path d="M11 6l-6 6 6 6" />
+        </svg>
+      </button>
+
+      <button id="restart-btn" class="ghost-btn" type="button" style="display: none;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+        <span>إعادة الرحلة</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      function toArabicNum(num) {
+        return String(num).replace(/\d/g, (d) => ARABIC_DIGITS[Number(d)]);
+      }
+
+      /* --------------------------------------------------------
+         1. Web Audio API — Serene Ethereal Harp & Warm Pad Synth
+      -------------------------------------------------------- */
+      class HealingSoundscape {
+        constructor() {
+          this.ctx = null;
+          this.master = null;
+          this.isPlaying = false;
+          this.timerId = null;
+          this.chordIdx = 0;
+          // Warm healing pentatonic / major9 progressions (Hz)
+          this.chords = [
+            [261.63, 329.63, 392.00, 493.88, 587.33], // Cmaj9
+            [220.00, 261.63, 329.63, 392.00, 493.88], // Am9
+            [174.61, 220.00, 261.63, 329.63, 392.00], // Fmaj9
+            [196.00, 246.94, 293.66, 392.00, 440.00]  // G6
+          ];
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return false;
+            this.ctx = new AudioCtx();
+            this.master = this.ctx.createGain();
+            this.master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
+
+            // Soft low-pass warmth filter
+            this.filter = this.ctx.createBiquadFilter();
+            this.filter.type = 'lowpass';
+            this.filter.frequency.setValueAtTime(920, this.ctx.currentTime);
+            this.filter.Q.setValueAtTime(0.6, this.ctx.currentTime);
+
+            // Gentle feedback delay for ethereal sanctuary depth
+            this.delay = this.ctx.createDelay(1.0);
+            this.delay.delayTime.setValueAtTime(0.42, this.ctx.currentTime);
+            this.feedback = this.ctx.createGain();
+            this.feedback.gain.setValueAtTime(0.28, this.ctx.currentTime);
+
+            this.filter.connect(this.master);
+            this.filter.connect(this.delay);
+            this.delay.connect(this.feedback);
+            this.feedback.connect(this.delay);
+            this.delay.connect(this.master);
+            this.master.connect(this.ctx.destination);
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return true;
+        }
+
+        toggle() {
+          if (this.isPlaying) {
+            this.stop();
+            return false;
+          } else {
+            return this.start();
+          }
+        }
+
+        start() {
+          if (!this.ensureContext()) return false;
+          const now = this.ctx.currentTime;
+          this.isPlaying = true;
+          this.master.gain.cancelScheduledValues(now);
+          this.master.gain.setValueAtTime(Math.max(this.master.gain.value, 0.0001), now);
+          this.master.gain.linearRampToValueAtTime(0.16, now + 1.4);
+
+          this.playCycle();
+          this.timerId = window.setInterval(() => {
+            if (this.isPlaying && !document.hidden) {
+              this.playCycle();
+            }
+          }, 5600);
+          return true;
+        }
+
+        stop() {
+          this.isPlaying = false;
+          if (this.timerId) {
+            clearInterval(this.timerId);
+            this.timerId = null;
+          }
+          if (this.ctx && this.master) {
+            const now = this.ctx.currentTime;
+            this.master.gain.cancelScheduledValues(now);
+            this.master.gain.setValueAtTime(this.master.gain.value, now);
+            this.master.gain.linearRampToValueAtTime(0.0001, now + 0.65);
+          }
+        }
+
+        playCycle() {
+          if (!this.ctx || !this.isPlaying) return;
+          const now = this.ctx.currentTime;
+          const chord = this.chords[this.chordIdx % this.chords.length];
+          this.chordIdx++;
+
+          // Warm breathing pad on root and fifth
+          [chord[0] * 0.5, chord[2] * 0.5].forEach((freq, idx) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.09, now + 1.8);
+            gain.gain.linearRampToValueAtTime(0.0001, now + 5.5);
+
+            osc.connect(gain);
+            gain.connect(this.filter);
+            osc.start(now);
+            osc.stop(now + 5.7);
+          });
+
+          // Gentle ethereal harp arpeggio notes
+          const offsets = [0.2, 1.05, 2.0, 3.1, 4.15];
+          chord.forEach((freq, i) => {
+            const start = now + offsets[i];
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = i % 2 === 0 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+
+            gain.gain.setValueAtTime(0.0001, start);
+            gain.gain.linearRampToValueAtTime(0.075, start + 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + 2.6);
+
+            osc.connect(gain);
+            gain.connect(this.filter);
+            osc.start(start);
+            osc.stop(start + 2.75);
+          });
+        }
+
+        playChime(notes = [523.25, 659.25, 783.99]) {
+          if (!this.isPlaying || !this.ctx) return;
+          const now = this.ctx.currentTime;
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.11;
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+
+            gain.gain.setValueAtTime(0.0001, t);
+            gain.gain.linearRampToValueAtTime(0.11, t + 0.05);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.1);
+
+            osc.connect(gain);
+            gain.connect(this.filter);
+            osc.start(t);
+            osc.stop(t + 2.2);
+          });
+        }
+      }
+
+      const soundscape = new HealingSoundscape();
+      const audioBtn = document.getElementById('audio-toggle');
+      const audioLabel = document.getElementById('audio-label');
+
+      audioBtn.addEventListener('click', () => {
+        const playing = soundscape.toggle();
+        audioBtn.classList.toggle('is-playing', playing);
+        audioBtn.setAttribute('aria-pressed', String(playing));
+        audioLabel.textContent = playing ? 'يعزف بهدوء' : 'همس هادئ';
+      });
+
+      /* --------------------------------------------------------
+         2. Lightweight Canvas Floating Golden Dust & Hug Burst
+      -------------------------------------------------------- */
+      const canvas = document.getElementById('dust-canvas');
+      const ctx = canvas.getContext('2d', { alpha: true });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      const dustParticles = [];
+      const burstParticles = [];
+
+      function resizeCanvas() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function initDust() {
+        dustParticles.length = 0;
+        const count = width < 480 ? 28 : 42;
+        for (let i = 0; i < count; i++) {
+          dustParticles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.9 + Math.random() * 2.1,
+            vx: (Math.random() - 0.5) * 0.16,
+            vy: -(0.12 + Math.random() * 0.24),
+            alpha: 0.14 + Math.random() * 0.34,
+            phase: Math.random() * Math.PI * 2,
+            isRose: Math.random() > 0.72
+          });
+        }
+      }
+
+      function spawnWarmBurst(originX, originY) {
+        if (prefersReducedMotion) return;
+        const count = 48;
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.28;
+          const speed = 1.2 + Math.random() * 3.1;
+          burstParticles.push({
+            x: originX,
+            y: originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.55,
+            r: 2 + Math.random() * 3.4,
+            life: 1,
+            decay: 0.007 + Math.random() * 0.008,
+            isRose: Math.random() > 0.45
+          });
+        }
+      }
+
+      let animFrameId = null;
+      function animateParticles(time) {
+        if (!document.hidden) {
+          ctx.clearRect(0, 0, width, height);
+
+          for (let i = 0; i < dustParticles.length; i++) {
+            const p = dustParticles[i];
+            p.x += p.vx + Math.sin(time * 0.0005 + p.phase) * 0.1;
+            p.y += p.vy;
+
+            if (p.y < -12) {
+              p.y = height + 12;
+              p.x = Math.random() * width;
+            }
+            if (p.x < -12) p.x = width + 12;
+            if (p.x > width + 12) p.x = -12;
+
+            const twinkle = 0.65 + 0.35 * Math.sin(time * 0.0014 + p.phase);
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = p.isRose
+              ? `rgba(216, 167, 167, ${(p.alpha * twinkle).toFixed(3)})`
+              : `rgba(197, 160, 89, ${(p.alpha * twinkle).toFixed(3)})`;
+            ctx.fill();
+          }
+
+          for (let i = burstParticles.length - 1; i >= 0; i--) {
+            const b = burstParticles[i];
+            b.x += b.vx;
+            b.y += b.vy;
+            b.vx *= 0.982;
+            b.vy = b.vy * 0.982 - 0.015;
+            b.life -= b.decay;
+
+            if (b.life <= 0) {
+              burstParticles.splice(i, 1);
+              continue;
+            }
+
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.r * (0.5 + b.life * 0.5), 0, Math.PI * 2);
+            ctx.fillStyle = b.isRose
+              ? `rgba(216, 167, 167, ${(b.life * 0.78).toFixed(3)})`
+              : `rgba(197, 160, 89, ${(b.life * 0.85).toFixed(3)})`;
+            ctx.fill();
+          }
+        }
+        animFrameId = requestAnimationFrame(animateParticles);
+      }
+
+      resizeCanvas();
+      initDust();
+      if (!prefersReducedMotion) {
+        animFrameId = requestAnimationFrame(animateParticles);
+      }
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+        if (dustParticles.length === 0) initDust();
+      });
+
+      /* --------------------------------------------------------
+         3. Multi-Screen Navigation State & Progress
+      -------------------------------------------------------- */
+      const screens = Array.from(document.querySelectorAll('.screen'));
+      const totalScreens = screens.length;
+      const progressFill = document.getElementById('progress-fill');
+      const progressTrack = document.querySelector('.progress-track');
+      const stepIndicator = document.getElementById('step-indicator');
+      const stepLabel = document.getElementById('step-label');
+      const stepCounter = document.getElementById('step-counter');
+      const bottomDock = document.getElementById('bottom-dock');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const restartBtn = document.getElementById('restart-btn');
+      const dockDotsWrap = document.getElementById('dock-dots');
+      const warmthOverlay = document.getElementById('warmth-overlay');
+
+      let currentIndex = 0;
+      let prayerOpened = false;
+      let hugCompleted = false;
+      let isTransitioning = false;
+
+      // Build subtle dots for chapters (Screens 3–7)
+      const chapterDots = [];
+      for (let i = 0; i < 5; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'dock-dot';
+        dockDotsWrap.appendChild(dot);
+        chapterDots.push(dot);
+      }
+
+      function updateUIForScreen(index) {
+        const pct = (index + 1) / totalScreens;
+        progressFill.style.transform = `scaleX(${pct.toFixed(4)})`;
+        progressTrack.setAttribute('aria-valuenow', String(index + 1));
+
+        const activeScreen = screens[index];
+        stepLabel.textContent = activeScreen.dataset.label || 'عالم دعاء';
+        stepCounter.textContent = `${toArabicNum(index + 1)} / ${toArabicNum(totalScreens)}`;
+        stepIndicator.classList.toggle('is-hidden', index === 0);
+
+        // Manage bottom dock visibility and buttons
+        if (index === 0) {
+          bottomDock.classList.add('is-hidden');
+        } else {
+          bottomDock.classList.remove('is-hidden');
+        }
+
+        // Chapter dots visible on Screens 3–7 (indices 2..6)
+        const isChapter = index >= 2 && index <= 6;
+        dockDotsWrap.style.display = isChapter ? 'flex' : 'none';
+        if (isChapter) {
+          chapterDots.forEach((dot, i) => {
+            dot.classList.toggle('is-active', i === index - 2);
+          });
+        }
+
+        prevBtn.classList.toggle('is-invisible', index === 0);
+
+        if (index === 1) {
+          // On healing check-in, primary flow is the prayer button -> inline continue button
+          nextBtn.style.display = 'none';
+          restartBtn.style.display = 'none';
+        } else if (index === totalScreens - 1) {
+          // On final screen, discreet restart button on left
+          nextBtn.style.display = 'none';
+          restartBtn.style.display = 'inline-flex';
+        } else {
+          nextBtn.style.display = 'inline-flex';
+          restartBtn.style.display = 'none';
+        }
+
+        // Subtle warmth glow on finale if completed
+        if (index === totalScreens - 1 && hugCompleted) {
+          warmthOverlay.style.opacity = '0.78';
+          warmthOverlay.style.transform = 'scale(1.04)';
+        } else if (index !== totalScreens - 1) {
+          warmthOverlay.style.opacity = '0';
+          warmthOverlay.style.transform = 'scale(0.92)';
+        }
+      }
+
+      function goToScreen(targetIndex) {
+        if (targetIndex < 0 || targetIndex >= totalScreens || targetIndex === currentIndex || isTransitioning) {
+          return;
+        }
+        isTransitioning = true;
+        const goingForward = targetIndex > currentIndex;
+        const prevScreen = screens[currentIndex];
+        const nextScreen = screens[targetIndex];
+
+        prevScreen.classList.remove('is-active');
+        prevScreen.classList.add(goingForward ? 'exit-next' : 'exit-prev');
+
+        nextScreen.scrollTop = 0;
+        nextScreen.classList.remove('exit-next', 'exit-prev');
+        // Force reflow so transition starts smoothly
+        void nextScreen.offsetWidth;
+        nextScreen.classList.add('is-active');
+
+        currentIndex = targetIndex;
+        updateUIForScreen(currentIndex);
+
+        window.setTimeout(() => {
+          prevScreen.classList.remove('exit-next', 'exit-prev');
+          isTransitioning = false;
+        }, 420);
+      }
+
+      // Gate Start Button
+      document.getElementById('start-journey-btn').addEventListener('click', () => {
+        if (navigator.vibrate) navigator.vibrate(15);
+        goToScreen(1);
+      });
+
+      // Bottom Dock Buttons
+      prevBtn.addEventListener('click', () => goToScreen(currentIndex - 1));
+      nextBtn.addEventListener('click', () => goToScreen(currentIndex + 1));
+
+      restartBtn.addEventListener('click', () => {
+        resetExperience();
+        goToScreen(0);
+      });
+
+      function resetExperience() {
+        // Reset check-in
+        prayerOpened = false;
+        prayerReveal.classList.remove('is-shown');
+        warmPrayerBtn.style.display = 'inline-flex';
+
+        // Reset capsules
+        openedCapsules.clear();
+        capsuleCards.forEach((card) => {
+          card.classList.remove('is-flipped', 'is-opened');
+          card.setAttribute('aria-pressed', 'false');
+        });
+        updateCapsulesProgress();
+
+        // Reset hug
+        resetHugState();
+      }
+
+      /* --------------------------------------------------------
+         4. Screen 2 — Tender Healing Check-in Ripple & Prayer
+      -------------------------------------------------------- */
+      const warmPrayerBtn = document.getElementById('warm-prayer-btn');
+      const prayerReveal = document.getElementById('prayer-reveal');
+      const continueReadingBtn = document.getElementById('continue-reading-btn');
+      const screenRipple = document.getElementById('screen-ripple');
+
+      warmPrayerBtn.addEventListener('click', () => {
+        if (prayerOpened) return;
+        prayerOpened = true;
+
+        // Golden light ripple across screen
+        screenRipple.classList.remove('is-rippling');
+        void screenRipple.offsetWidth;
+        screenRipple.classList.add('is-rippling');
+
+        // Gentle warmth wash
+        warmthOverlay.style.opacity = '0.52';
+        warmthOverlay.style.transform = 'scale(1.02)';
+        window.setTimeout(() => {
+          if (currentIndex === 1) {
+            warmthOverlay.style.opacity = '0';
+            warmthOverlay.style.transform = 'scale(0.92)';
+          }
+        }, 1600);
+
+        if (navigator.vibrate) navigator.vibrate([25, 25, 35]);
+        soundscape.playChime([392.0, 493.88, 587.33, 783.99]);
+
+        warmPrayerBtn.style.display = 'none';
+        prayerReveal.classList.add('is-shown');
+        updateUIForScreen(currentIndex);
+      });
+
+      continueReadingBtn.addEventListener('click', () => {
+        goToScreen(2);
+      });
+
+      /* --------------------------------------------------------
+         5. Screen 8 — Capsules of Care Interactive Flip Cards
+      -------------------------------------------------------- */
+      const capsuleCards = Array.from(document.querySelectorAll('.capsule-card'));
+      const capsulesProgressEl = document.getElementById('capsules-progress');
+      const openedCapsules = new Set();
+
+      function updateCapsulesProgress() {
+        const count = openedCapsules.size;
+        if (count === 0) {
+          capsulesProgressEl.textContent = 'لم تُفتح أي رسالة بعد';
+        } else if (count < 4) {
+          capsulesProgressEl.textContent = `فُتحت ${toArabicNum(count)} من ٤ رسائل`;
+        } else {
+          capsulesProgressEl.textContent = 'قرأتِ كل رسائل اليوم.. أجر وعافية يا دعاء';
+        }
+      }
+
+      capsuleCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          const isFlipped = card.classList.toggle('is-flipped');
+          card.classList.add('is-opened');
+          card.setAttribute('aria-pressed', String(isFlipped));
+          openedCapsules.add(card.dataset.capsule);
+          updateCapsulesProgress();
+
+          if (navigator.vibrate) navigator.vibrate(14);
+          if (isFlipped) {
+            const pitchMap = [523.25, 587.33, 659.25, 783.99];
+            const idx = Number(card.dataset.capsule) || 0;
+            soundscape.playChime([pitchMap[idx], pitchMap[idx] * 1.25]);
+          }
+        });
+      });
+
+      /* --------------------------------------------------------
+         6. Screen 9 — Long-Press Warm Hug (2-Second Hold)
+      -------------------------------------------------------- */
+      const hugBtn = document.getElementById('hug-btn');
+      const hugRingProgress = document.getElementById('hug-ring-progress');
+      const hugHelper = document.getElementById('hug-helper');
+      const hugInteractive = document.getElementById('hug-interactive');
+      const hugFinalCard = document.getElementById('hug-final-card');
+      const hugAgainBtn = document.getElementById('hug-again-btn');
+
+      const HUG_DURATION_MS = 2000;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 82; // 515.22
+      hugRingProgress.style.strokeDasharray = String(RING_CIRCUMFERENCE);
+      hugRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE);
+
+      let isHoldingHug = false;
+      let holdStartTime = 0;
+      let holdRafId = null;
+      let halfHapticFired = false;
+
+      function setHugProgress(ratio) {
+        const clamped = Math.max(0, Math.min(1, ratio));
+        hugRingProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - clamped));
+        warmthOverlay.style.opacity = String((clamped * 0.82).toFixed(3));
+        warmthOverlay.style.transform = `scale(${(0.92 + clamped * 0.14).toFixed(3)})`;
+      }
+
+      function tickHold(now) {
+        if (!isHoldingHug) return;
+        const elapsed = now - holdStartTime;
+        const ratio = elapsed / HUG_DURATION_MS;
+        setHugProgress(ratio);
+
+        if (ratio >= 0.5 && !halfHapticFired) {
+          halfHapticFired = true;
+          hugHelper.textContent = 'لحظة أخرى.. الدفء يصل إليكِ';
+          if (navigator.vibrate) navigator.vibrate(18);
+        }
+
+        if (ratio >= 1) {
+          completeHug();
+          return;
+        }
+        holdRafId = requestAnimationFrame(tickHold);
+      }
+
+      function startHold(e) {
+        if (hugCompleted || isHoldingHug) return;
+        if (e.type === 'mousedown' && e.button !== 0) return;
+        e.preventDefault();
+
+        isHoldingHug = true;
+        halfHapticFired = false;
+        holdStartTime = performance.now();
+        hugBtn.classList.add('is-holding');
+        hugHelper.textContent = 'استمري بالضغط بهدوء..';
+        if (navigator.vibrate) navigator.vibrate(12);
+
+        if (holdRafId) cancelAnimationFrame(holdRafId);
+        holdRafId = requestAnimationFrame(tickHold);
+      }
+
+      function cancelHold() {
+        if (!isHoldingHug || hugCompleted) return;
+        isHoldingHug = false;
+        if (holdRafId) {
+          cancelAnimationFrame(holdRafId);
+          holdRafId = null;
+        }
+        hugBtn.classList.remove('is-holding');
+        hugHelper.textContent = 'استمري بالضغط لثانيتين ليكتمل العناق';
+        setHugProgress(0);
+      }
+
+      function completeHug() {
+        isHoldingHug = false;
+        hugCompleted = true;
+        if (holdRafId) {
+          cancelAnimationFrame(holdRafId);
+          holdRafId = null;
+        }
+
+        hugBtn.classList.remove('is-holding');
+        setHugProgress(1);
+
+        // Android gentle haptic celebration
+        if (navigator.vibrate) {
+          navigator.vibrate([40, 30, 60]);
+        }
+
+        // Ethereal ascending chord if soundscape active
+        soundscape.playChime([392.0, 493.88, 587.33, 783.99, 987.77]);
+
+        // Particle burst from the hug circle center
+        const rect = hugBtn.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        spawnWarmBurst(cx, cy);
+
+        // Gentle screen ripple
+        screenRipple.classList.remove('is-rippling');
+        void screenRipple.offsetWidth;
+        screenRipple.classList.add('is-rippling');
+
+        // Transition to final message
+        hugInteractive.classList.add('is-completed');
+        hugFinalCard.classList.add('is-visible');
+        requestAnimationFrame(() => {
+          hugFinalCard.classList.add('is-revealed');
+        });
+      }
+
+      function resetHugState() {
+        isHoldingHug = false;
+        hugCompleted = false;
+        halfHapticFired = false;
+        if (holdRafId) {
+          cancelAnimationFrame(holdRafId);
+          holdRafId = null;
+        }
+        hugBtn.classList.remove('is-holding');
+        hugInteractive.classList.remove('is-completed');
+        hugFinalCard.classList.remove('is-revealed', 'is-visible');
+        hugHelper.textContent = 'بانتظار لمستكِ الدافئة..';
+        setHugProgress(0);
+      }
+
+      // Unified touch + mouse handlers for Android Chrome & Desktop
+      hugBtn.addEventListener('touchstart', startHold, { passive: false });
+      hugBtn.addEventListener('touchend', cancelHold, { passive: true });
+      hugBtn.addEventListener('touchcancel', cancelHold, { passive: true });
+      hugBtn.addEventListener('mousedown', startHold);
+      window.addEventListener('mouseup', cancelHold);
+      hugBtn.addEventListener('mouseleave', cancelHold);
+      hugBtn.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      // Keyboard accessibility support (hold Space/Enter)
+      hugBtn.addEventListener('keydown', (e) => {
+        if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) {
+          startHold(e);
+        }
+      });
+      hugBtn.addEventListener('keyup', (e) => {
+        if (e.key === ' ' || e.key === 'Enter') {
+          cancelHold();
+        }
+      });
+
+      hugAgainBtn.addEventListener('click', () => {
+        resetHugState();
+      });
+
+      /* --------------------------------------------------------
+         7. Native-Feel Horizontal Touch Swipe (Android RTL)
+      -------------------------------------------------------- */
+      const stage = document.getElementById('stage');
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchTracking = false;
+
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length !== 1) return;
+        // Never hijack swipe while pressing the hug button or interactive flip buttons
+        if (e.target.closest('#hug-btn')) {
+          touchTracking = false;
+          return;
+        }
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        touchTracking = true;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', (e) => {
+        if (!touchTracking || e.changedTouches.length !== 1) return;
+        touchTracking = false;
+
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
+
+        // Ensure deliberate horizontal swipe rather than vertical reading scroll
+        if (Math.abs(dx) < 58 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+
+        // Do not swipe forward past Screen 2 before tapping the warm prayer
+        if (currentIndex === 1 && !prayerOpened && dx > 0) return;
+
+        // Native RTL swipe: swipe right (dx > 0) -> Next screen; swipe left (dx < 0) -> Previous screen
+        if (dx > 0 && currentIndex < totalScreens - 1) {
+          goToScreen(currentIndex + 1);
+        } else if (dx < 0 && currentIndex > 0) {
+          goToScreen(currentIndex - 1);
+        }
+      }, { passive: true });
+
+      // Optional keyboard navigation on desktop (RTL arrows)
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          if (currentIndex === 1 && !prayerOpened) return;
+          if (currentIndex < totalScreens - 1) goToScreen(currentIndex + 1);
+        } else if (e.key === 'ArrowRight') {
+          if (currentIndex > 0) goToScreen(currentIndex - 1);
+        }
+      });
+
+      // Initialize Screen 1 state
+      updateUIForScreen(0);
+    })();
+  </script>
+</body>
+</html>

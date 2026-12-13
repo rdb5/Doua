@@ -1,0 +1,6 @@
+{
+  "name": "عالم دعاء الخاص",
+  "description": "مساحة رقمية هادئة ودافئة مُهداة إلى دعاء بالشفاء العاجل والمحبة الصادقة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
